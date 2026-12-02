@@ -1,5 +1,9 @@
 #!/usr/bin/make -f
 
+include /usr/share/java/java_defaults.mk
+
+export JAVA_COMPAT_LEVEL=$(java_compat_level)
+
 %:
 	dh $@ --with javahelper
 

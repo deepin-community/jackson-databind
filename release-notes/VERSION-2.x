@@ -4,11 +4,165 @@ Project: jackson-databind
 === Releases === 
 ------------------------------------------------------------------------
 
+2.14.0 (05-Nov-2022)
+
+#1980: Add method(s) in `JsonNode` that works like combination of `at()`
+  and `with()`: `withObject(...)` and `withArray(...)`
+#2541: Cannot merge polymorphic objects
+ (reported by Matthew A)
+ (fix contributed by James W)
+#3013: Allow disabling Integer to String coercion via `CoercionConfig`
+ (reported by @emilkostadinov)
+ (fix contributed by Jordi O-A)
+#3212: Add method `ObjectMapper.copyWith(JsonFactory)`
+ (requested by @quaff)
+ (contributed by Felix V)
+#3311: Add serializer-cache size limit to avoid Metaspace issues from
+  caching Serializers
+ (requested by mcolemanNOW@github)
+#3338: `configOverride.setMergeable(false)` not supported by `ArrayNode`
+ (requested by Ernst-Jan vdL)
+#3357: `@JsonIgnore` does not if together with `@JsonProperty` or `@JsonFormat`
+ (reported by lizongbo@github)
+#3373: Change `TypeSerializerBase` to skip `generator.writeTypePrefix()`
+  for `null` typeId
+#3394: Allow use of `JsonNode` field for `@JsonAnySetter`
+ (requested by @sixcorners)
+#3405: Create DataTypeFeature abstraction (for JSTEP-7) with placeholder features
+#3417: Allow (de)serializing records using Bean(De)SerializerModifier even when
+  reflection is unavailable
+ (contributed by Jonas K)
+#3419: Improve performance of `UnresolvedForwardReference` for forward reference
+ resolution
+(contributed by Gary M)
+#3421: Implement `JsonNodeFeature.READ_NULL_PROPERTIES` to allow skipping of
+  JSON `null` values on reading
+#3443: Do not strip generic type from `Class<C>` when resolving `JavaType`
+ (contributed by Jan J)
+#3447: Deeply nested JsonNode throws StackOverflowError for toString()
+ (reported by Deniz H)
+#3475: Support use of fast double parse
+ (contributed by @pjfanning)
+#3476: Implement `JsonNodeFeature.WRITE_NULL_PROPERTIES` to allow skipping
+  JSON `null` values on writing
+#3481: Filter method only got called once if the field is null when using
+  `@JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = SomeFieldFilter.class)`
+ (contributed by AmiDavidW@github)
+#3484: Update `MapDeserializer` to support `StreamReadCapability.DUPLICATE_PROPERTIES`
+#3497: Deserialization of Throwables with PropertyNamingStrategy does not work
+#3500: Add optional explicit `JsonSubTypes` repeated names check
+ (contributed by Igor S)
+#3503: `StdDeserializer` coerces ints to floats even if configured to fail
+ (contributed by Jordi O-A)
+#3505: Fix deduction deserializer with DefaultTypeResolverBuilder
+ (contributed by Arnaud S)
+#3528: `TokenBuffer` defaults for parser/stream-read features neither passed
+  from parser nor use real defaults
+#3530: Change LRUMap to just evict one entry when maxEntries reached
+ (contributed by @pjfanning)
+#3533: Deserialize missing value of `EXTERNAL_PROPERTY` type using
+  custom `NullValueProvider`
+#3535: Replace `JsonNode.with()` with `JsonNode.withObject()`
+#3559: Support `null`-valued `Map` fields with "any setter"
+#3568: Change `JsonNode.with(String)` and `withArray(String)` to consider
+  argument as `JsonPointer` if valid expression
+#3590: Add check in primitive value deserializers to avoid deep wrapper array
+  nesting wrt `UNWRAP_SINGLE_VALUE_ARRAYS` [CVE-2022-42003]
+#3609: Allow non-boolean return type for "is-getters" with
+  `MapperFeature.ALLOW_IS_GETTERS_FOR_NON_BOOLEAN`
+ (contributed by Richard K)
+#3613: Implement `float` and `boolean` to `String` coercion config
+ (fix contributed by Jordi O-A)
+#3624: Legacy `ALLOW_COERCION_OF_SCALARS` interacts poorly with Integer to
+  Float coercion
+ (contributed by Carter K)
+#3633: Expose `translate()` method of standard `PropertyNamingStrategy` implementations
+ (requested by Joachim D)
+
+2.13.4.2 (13-Oct-2022)
+
+#3627: Gradle module metadata for `2.13.4.1` references non-existent
+  jackson-bom `2.13.4.1` (instead of `2.13.4.20221012`)
+  (NOTE: root cause is [jackson-bom#52])
+
+2.13.4.1 (12-Oct-2022)
+
+#3590: Add check in primitive value deserializers to avoid deep wrapper array
+  nesting wrt `UNWRAP_SINGLE_VALUE_ARRAYS` [CVE-2022-42003]
+
+2.13.4 (03-Sep-2022)
+
+#3275: JDK 16 Illegal reflective access for `Throwable.setCause()` with
+  `PropertyNamingStrategy.UPPER_CAMEL_CASE`
+ (reported by Jason H)
+ (fix suggested by gsinghlulu@github)
+#3565: `Arrays.asList()` value deserialization has changed from mutable to
+  immutable in 2.13
+ (reported by JonasWilms@github)
+#3582: Add check in `BeanDeserializer._deserializeFromArray()` to prevent
+  use of deeply nested arrays [CVE-2022-42004]
+
+2.13.3 (14-May-2022)
+
+#3412: Version 2.13.2 uses `Method.getParameterCount()` which is not supported on
+  Android before API 26
+#3419: Improve performance of `UnresolvedForwardReference` for forward
+ reference resolution
+(contributed by Gary M)
+#3446: `java.lang.StringBuffer` cannot be deserialized
+ (reported by Lolf1010@github)
+#3450: DeserializationProblemHandler is not working with wrapper type
+  when returning null
+ (reported by LJeanneau@github)
+
+2.13.2.2 (28-Mar-2022)
+
+No changes since 2.13.2.1 but fixed Gradle Module Metadata ("module.json")
+
+2.13.2.1 (24-Mar-2022)
+
+#2816: Optimize UntypedObjectDeserializer wrt recursion
+ (contributed by Taylor S, Spence N)
+#3412: Version 2.13.2 uses `Method.getParameterCount()` which is not
+  supported on Android before API 26
+ (reported by Matthew F)
+
+2.13.2 (06-Mar-2022)
+
+#3293: Use Method.getParameterCount() where possible
+ (suggested by Christoph D)
+#3344: `Set.of()` (Java 9) cannot be deserialized with polymorphic handling
+ (reported by Sam K)
+#3368: `SnakeCaseStrategy` causes unexpected `MismatchedInputException` during
+  deserialization
+ (reported by sszuev@github)
+#3369: Deserialization ignores other Object fields when Object or Array
+  value used for enum
+ (reported by Krishna G)
+#3380: `module-info.java` is in `META-INF/versions/11` instead of `META-INF/versions/9`
+
+2.13.1 (19-Dec-2021)
+
+#3006: Argument type mismatch for `enum` with `@JsonCreator` that takes String,
+  gets JSON Number
+ (reported by GrozaAnton@github)
+#3299: Do not automatically trim trailing whitespace from `java.util.regex.Pattern` values
+ (reported by Joel B)
+#3305: ObjectMapper serializes `CharSequence` subtypes as POJO instead of
+  as String (JDK 15+)
+ (reported by stevenupton@github; fix suggested by Sergey C)
+#3308: `ObjectMapper.valueToTree()` fails when
+ `DeserializationFeature.FAIL_ON_TRAILING_TOKENS` is enabled
+ (fix contributed by raphaelNguyen@github)
+#3328: Possible DoS if using JDK serialization to serialize JsonNode
+
 2.13.0 (30-Sep-2021)
 
 #1850: `@JsonValue` with integer for enum does not deserialize correctly
  (reported by tgolden-andplus@github)
  (fix contributed by limengning@github)
+#1988: MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUM does not work for Enum keys of Map
+ (reported by Myp3ik@github)
 #2509: `AnnotatedMethod.getValue()/setValue()` doesn't have useful exception message
  (reported by henryptung@github)
  (fix contributed by Stephan S)
@@ -86,11 +240,33 @@ Project: jackson-databind
 #3280: Can not deserialize json to enum value with Object-/Array-valued input,
   `@JsonCreator`
  (reported by peteryuanpan@github)
+#3397: Optimize `JsonNodeDeserialization` wrt recursion
 - Fix to avoid problem with `BigDecimalNode`, scale of `Integer.MIN_VALUE` (see
   [dataformats-binary#264] for details)
 - Extend handling of `FAIL_ON_NULL_FOR_PRIMITIVES` to cover coercion from (Empty) String
   via `AsNull`
 - Add `mvnw` wrapper
+
+2.12.7.1 (12-Oct-2022)
+
+#3582: Add check in `BeanDeserializer._deserializeFromArray()` to prevent
+  use of deeply nested arrays [CVE-2022-42004]
+#3590: Add check in primitive value deserializers to avoid deep wrapper array
+  nesting wrt `UNWRAP_SINGLE_VALUE_ARRAYS` [CVE-2022-42003]
+
+2.12.7 (26-May-2022)
+
+#2816: Optimize UntypedObjectDeserializer wrt recursion [CVE-2020-36518]
+
+2.12.6 (15-Dec-2021)
+
+#3280: Can not deserialize json to enum value with Object-/Array-valued input,
+  `@JsonCreator`
+ (reported by peteryuanpan@github)
+#3305: ObjectMapper serializes `CharSequence` subtypes as POJO instead of
+  as String (JDK 15+)
+ (reported by stevenupton@github; fix suggested by Sergey C)
+#3328: Possible DoS if using JDK serialization to serialize JsonNode
 
 2.12.5 (27-Aug-2021)
 

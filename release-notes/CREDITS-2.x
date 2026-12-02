@@ -406,6 +406,9 @@ Thomas Mortagne (tmortagne@github)
 Jonas Konrad (yawkat@github)
   * Suggested #905: Add support for `@ConstructorProperties`
    (2.7.0)
+  * Contributed #3417: Allow (de)serializing records using Bean(De)SerializerModifier
+    even when reflection is unavailable
+   (2.14.0)
 
 Jirka Kremser (Jiri-Kremser@github)
   * Suggested #924: SequenceWriter.writeAll() could accept Iterable
@@ -821,6 +824,9 @@ Carter Kozak (carterkozak@github)
    (2.12.0)
   * Contributed #2978: Fix failing `double` JsonCreators in jackson 2.12.0
    (2.12.1)
+  * Contributed #3624: Legacy `ALLOW_COERCION_OF_SCALARS` interacts poorly with Integer to
+   Float coercion
+   (2.14.0)
 
 Reinhard Prechtl (dnno@github)
   * Reported #2034: Serialization problem with type specialization of nested generic types
@@ -1400,3 +1406,109 @@ Abishek Ravichandran (abrav9595@github)
 李孟宁 (limengning@github)
   * Contributed fix for #1850: `@JsonValue` with integer for enum does not deserialize correctly
   (2.13.0)
+
+Joel Berger (jberger@github)
+  * Reported #3299: Do not automatically trim trailing whitespace from `java.util.regex.Pattern`
+    values
+  (2.13.1)
+
+Sergey Chernov (seregamorph@github)
+  * Suggested the fix for #3305: ObjectMapper serializes `CharSequence` subtypes as POJO
+    instead of as String (JDK 15+)
+  (2.13.1)
+
+Sam Kruglov (Sam-Kruglov@github)
+  * Reported #3344: `Set.of()` (Java 9) cannot be deserialized with polymorphic handling
+  (2.13.2)
+
+Krishna Ghimire (Krishnaghimir@github)
+  * Reported #3369: Deserialization ignores other Object fields when Object or Array
+  value used for enum
+  (2.13.2)
+
+Christoph Dreis (dreis2211@github)
+  * Suggested #3293: Use Method.getParameterCount() where possible
+  (2.13.2)
+
+Matthieu Finiasz (finiasz@github)
+  * Reported #3412: Version 2.13.2 uses `Method.getParameterCount()` which is not
+   supported on Android before API 26
+  (2.13.3)
+
+Taylor S Marks (TaylorSMarks@github)
+  * Contributed fix for #2816: Optimize UntypedObjectDeserializer wrt recursion
+  (2.13.3)
+
+Spence Nace (snace98@github)
+  * Contributed fix for #2816: Optimize UntypedObjectDeserializer wrt recursion
+  (2.13.3)
+
+Jason Harper (jsharper@github)
+  * Reported #3275: JDK 16 Illegal reflective access for `Throwable.setCause()` with
+   `PropertyNamingStrategy.UPPER_CAMEL_CASE`
+  (2.13.4)
+
+Matthew Altman (matthew-altman@github)
+  * Reported #2541: Cannot merge polymorphic objects
+  (2.14.0)
+
+James Wang (jameswangz@github)
+  * Contributed fix for #2541: Cannot merge polymorphic objects
+  (2.14.0)
+
+ZeyuCai@github:
+  * Contributed #3314: Four Flaky Tests Detected in 2.14
+  (2.14.0)
+
+Ernst-Jan van der Laan (ejl888@github)
+  * Reported #3338: `configOverride.setMergeable(false)` not supported by `ArrayNode`
+  (2.14.0)
+
+Gary Morgan (morganga@github)
+  * Contributed #3419: Improve performance of `UnresolvedForwardReference` for
+    forward reference resolution
+  (2.14.0)
+
+Jan Judas (kostislav@github)
+  * Contributed #3445: Do not strip generic type from `Class<C>` when resolving `JavaType`
+  (2.14.0)
+
+Deniz Husaj (denizhusaj@github)
+  * Reported #3447: Deeply nested JsonNode throws StackOverflowError for toString()
+  (2.14.0)
+
+PJ Fanning (pjfanning@github)
+  * Contributed #3475: Support use of fast double parse
+  (2.14.0)
+  * Contributed #3530: Change LRUMap to just evict one entry when maxEntries reached
+  (2.14.0)
+
+Igor Shymko (ancane@github)
+  * Contributed #3500: Add optional explicit `JsonSubTypes` repeated names check
+  (2.14.0)
+
+Jordi Ortolá Ankum (Tomasito665@github)
+  * Contributed #3013: Allow disabling Integer to String coercion via `CoercionConfig`
+  (2.14.0)
+  * Contributed #3503: `StdDeserializer` coerces ints to floats even if configured to fail
+  (2.14.0)
+  * Contributed #3613: Implement `float` and `boolean` to `String` coercion config
+  (2.14.0)
+
+Felix Vaughan (FelixVaughan01@github)
+  * Contributed #3212: Add method `ObjectMapper.copyWith(JsonFactory)`
+  (2.14.0)
+
+Arnaud Solé (Bluexin@github)
+  * Contributed #3505: Fix deduction deserializer with DefaultTypeResolverBuilder
+  (2.14.0)
+
+Richard Kwasnicki (Richie94@github)
+  * Contributed #3609: Allow non-boolean return type for "is-getters" with
+  `MapperFeature.ALLOW_IS_GETTERS_FOR_NON_BOOLEAN`
+  (2.14.0)
+
+Joachim Durchholz (toolforger@github)
+  * Requested #3633: Expose `translate()` method of standard `PropertyNamingStrategy`
+   implementations
+  (2.14.0)

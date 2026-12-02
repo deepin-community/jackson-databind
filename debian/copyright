@@ -1,6 +1,9 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: jackson-databind
 Source: https://github.com/FasterXML/jackson-databind
+ Source repacked without:
+ - Maven wrapper scripts and binaries (separate project and copyright)
+ - docs/javadoc (formerly generated and now removed upstream)
 Comment: FasterXML used a dual licensing approach (Apache-2.0 or LGPL) [0]
  for jackson 2 by making suitably licensed jar files available for download.
  [1] Users were then free to choose the license they wanted by downloading
@@ -17,16 +20,17 @@ Comment: FasterXML used a dual licensing approach (Apache-2.0 or LGPL) [0]
  [3] http://markmail.org/message/bwxz2hle5fhrhm3q
      http://markmail.org/message/ckwelxnmoqlm5qr4
 Files-Excluded:
- docs/*
-
+ mvnw mvnw.cmd .mvn/wrapper/maven-wrapper.jar
+ .mvn/wrapper/MavenWrapperDownloader.java
+ docs/javadoc
 
 Files: *
-Copyright: 2012-2021, FasterXML, LLC, Seattle, USA <info@fasterxml.com>
+Copyright: 2012-2022, FasterXML, LLC, Seattle, USA <info@fasterxml.com>
 License: Apache-2.0
 
 Files: debian/*
 Copyright: 2013,      Wolodja Wentland <debian@babilen5.org>
-           2017-2021, Markus Koschany <apo@debian.org>
+           2017-2022, Markus Koschany <apo@debian.org>
 License: Apache-2.0
 
 License: Apache-2.0
