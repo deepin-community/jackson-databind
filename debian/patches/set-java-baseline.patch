@@ -1,24 +1,20 @@
 Description: Set JRE baseline compatibility level
 Author: Julien Plissonneau Duquène <sre4ever@free.fr>
 Forwarded: no
-Last-Update: 2024-11-26
+Last-Update: 2026-12-02
 --- a/pom.xml
 +++ b/pom.xml
-@@ -259,7 +259,7 @@
+@@ -310,13 +310,8 @@
+             <inherited>true</inherited>
+             <configuration>
                <optimize>true</optimize>
-               <!-- Enable Java 14+ for all sources so that Intellij picks the right language level -->
-               <source>14</source>
--              <release>14</release>
-+              <target>${env.JAVA_COMPAT_LEVEL}</target>
-               <compilerArgs>
-                 <arg>-parameters</arg>
-                 <arg>--enable-preview</arg>
-@@ -312,7 +312,7 @@
-               <optimize>true</optimize>
-               <!-- Enable Java 17 for all sources so that Intellij picks the right language level -->
-               <source>17</source>
+-              <!-- Enable Java 17 for all sources so that Intellij picks the right language level -->
+-              <source>17</source>
 -              <release>17</release>
-+              <target>${env.JAVA_COMPAT_LEVEL}</target>
                <compilerArgs>
                  <arg>-parameters</arg>
-                 <arg>--add-opens=java.base/java.lang=ALL-UNNAMED</arg>
+-                <arg>--add-opens=java.base/java.lang=ALL-UNNAMED</arg>
+-                <arg>--add-opens=java.base/java.util=ALL-UNNAMED</arg>
+               </compilerArgs>
+             </configuration>
+           </plugin>
