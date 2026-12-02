@@ -18,7 +18,7 @@ Naming of classes uses word 'JSON' in many places even though there is no actual
 | Artifact | [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.fasterxml.jackson.core/jackson-databind/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.fasterxml.jackson.core/jackson-databind) |
 | OSS Sponsorship | [![Tidelift](https://tidelift.com/badges/package/maven/com.fasterxml.jackson.core:jackson-databind)](https://tidelift.com/subscription/pkg/maven-com-fasterxml-jackson-core-jackson-databind?utm_source=maven-com-fasterxml-jackson-core-jackson-databind&utm_medium=referral&utm_campaign=readme) |
 | Javadocs | [![Javadoc](https://javadoc.io/badge/com.fasterxml.jackson.core/jackson-databind.svg)](http://www.javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind) |
-| Code coverage (2.13) | [![codecov.io](https://codecov.io/github/FasterXML/jackson-databind/coverage.svg?branch=2.13)](https://codecov.io/github/FasterXML/jackson-databind?branch=2.13) |
+| Code coverage (2.14) | [![codecov.io](https://codecov.io/github/FasterXML/jackson-databind/coverage.svg?branch=2.14)](https://codecov.io/github/FasterXML/jackson-databind?branch=2.14) |
 | CodeQ (LGTM.com) | [![LGTM alerts](https://img.shields.io/lgtm/alerts/g/FasterXML/jackson-databind.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/FasterXML/jackson-databind/alerts/) [![Language grade: Java](https://img.shields.io/lgtm/grade/java/g/FasterXML/jackson-databind.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/FasterXML/jackson-databind/context:java) |
 
 
@@ -32,7 +32,7 @@ Functionality of this package is contained in Java package `com.fasterxml.jackso
 <properties>
   ...
   <!-- Use the latest version whenever possible. -->
-  <jackson.version>2.12.4</jackson.version>
+  <jackson.version>2.13.2</jackson.version>
   ...
 </properties>
 
@@ -452,7 +452,7 @@ assertEquals(23, person.getAge().intValue());
 
 If your builder pattern implementation uses other prefixes for methods or uses other names than build() for the builder method Jackson also provide a handy way for you.
 
-For example, if you have a builder class uses the "set" prefix for its methods and use the create() method instead of build() for building the whole class, you have to annotate your class like:
+For example, if you have a builder class that uses the "set" prefix for its methods and use the create() method instead of build() for building the whole class, you have to annotate your class like:
 ```java
 @JsonPOJOBuilder(buildMethodName = "create", withPrefix = "set")
 static class Builder {
@@ -475,6 +475,35 @@ static class Builder {
 }
 ```
 
+To deserialize JSON fields under a different name than their object counterparts,
+the @JsonProperty annotation can be used within the builder on the appropriate fields.
+
+```java
+@JsonPOJOBuilder(buildMethodName = "create", withPrefix = "set")
+static class Builder {
+    @JsonProperty("known_as")
+    String name;
+    Integer age;
+    //...
+}
+```
+This will deserialize the JSON property `known_as` into the builder field `name`. If a mapping like this is not provided (and further annotations aren't supplied to handle this), an `Unrecognized field "known_as"` exception will be thrown during deserialization if the field is provided anyways.
+
+If you wish to refer to properties with more than one alias for deserialization, the `@JsonAlias` annotation can be used.
+
+```java
+@JsonPOJOBuilder(buildMethodName = "create", withPrefix = "set")
+static class Builder {
+    @JsonProperty("known_as")
+    @JsonAlias({"identifier", "first_name"})
+    String name;
+    Integer age;
+    //...
+}
+```
+This will deserialize JSON fields with `known_as`, as well as `identifer` and `first_name` into `name`. Rather than an array of entries, a single alias can be used by specifying a string as such `JsonAlias("identifier")`.  
+Note: to use the `@JsonAlias` annotation, a `@JsonProperty` annotation must also be used.
+
 
 
 
@@ -483,20 +512,18 @@ Overall, Jackson library is very powerful in deserializing objects using builder
 # Contribute!
 
 We would love to get your contribution, whether it's in form of bug reports, Requests for Enhancement (RFE), documentation, or code patches.
-The primary mechanism for all of above is [GitHub Issues system](https://github.com/FasterXML/jackson-databind/issues).
 
-## Basic rules for Code Contributions
+See [CONTRIBUTING](https://github.com/FasterXML/jackson/blob/master/CONTRIBUTING.md) for details on things like:
 
-There is really just one main rule, which is that to accept any code contribution, we need to get a filled Contributor License Agreement (CLA) from the author. One CLA is enough for any number of contributions, but we need one. Or, rather, companies that use our code want it. It keeps their lawyers less unhappy about Open Source usage.
+* Community, ways to interact (mailing lists, gitter)
+* Issue tracking ([GitHub Issues](https://github.com/FasterXML/jackson-databind/issues))
+* Paperwork: CLA (just once before the first merged contribution)
 
 ## Limitation on Dependencies by Core Components
 
 One additional limitation exists for so-called core components (streaming api, jackson-annotations and jackson-databind): no additional dependencies are allowed beyond:
 
 * Core components may rely on any methods included in the supported JDK
-    * Minimum Java version was Java 5 until (and including) version 2.3
-    * Minimum Java version was Java 6 for Jackson 2.4 - 2.7 (inclusive) for all core components
-        * Minimum is still Java 6 for `jackson-annotations` and `jackson-core`, for all remaining Jackson 2.x versions
     * Minimum Java version is Java 7 for Jackson 2.7 - 2.12 of `jackson-databind` and most non-core components
     * Minimum Java version is Java 8 for Jackson 2.13 and later
 * Jackson-databind (this package) depends on the other two (annotations, streaming).
@@ -504,15 +531,14 @@ One additional limitation exists for so-called core components (streaming api, j
 This means that anything that has to rely on additional APIs or libraries needs to be built as an extension,
 usually a Jackson module.
 
-
 ## Branches
 
 `master` branch is for developing the next major Jackson version -- 3.0 -- but there
 are active maintenance branches in which much of development happens:
 
-* `2.13` is the branch for "next" minor version to release (as of July 2021)
-* `2.12` is the current stable minor 2.x version
-* `2.11` is for selected backported fixes
+* `2.14` is the branch for "next" minor version to release (as of April 2022)
+* `2.13` is the current stable minor 2.x version
+* `2.12` is for selected backported fixes
 
 Older branches are usually not maintained after being declared as closed
 on [Jackson Releases](https://github.com/FasterXML/jackson/wiki/Jackson-Releases) page,

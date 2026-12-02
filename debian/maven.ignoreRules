@@ -8,3 +8,4 @@ org.codehaus.mojo cobertura-maven-plugin * * * *
 org.moditect moditect-maven-plugin * * * *
 org.jacoco jacoco-maven-plugin * * * *
 org.apache.maven.plugins maven-javadoc-plugin * * * *
+org.sonatype.plugins nexus-staging-maven-plugin * * * *

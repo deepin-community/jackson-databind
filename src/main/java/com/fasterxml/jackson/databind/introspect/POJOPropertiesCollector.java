@@ -446,17 +446,18 @@ public class POJOPropertiesCollector
             property.mergeAnnotations(_forSerialization);
         }
 
+        // And use custom naming strategy, if applicable...
+        // 18-Jan-2021, tatu: To be done before trimming, to resolve
+        //   [databind#3368]
+        PropertyNamingStrategy naming = _findNamingStrategy();
+        if (naming != null) {
+            _renameUsing(props, naming);
+        }
+
         // Sort by visibility (explicit over implicit); drop all but first of member
         // type (getter, setter etc) if there is visibility difference
         for (POJOPropertyBuilder property : props.values()) {
             property.trimByVisibility();
-        }
-
-        // And use custom naming strategy, if applicable...
-        // As per [databind#2979], should be AFTER trimming
-        PropertyNamingStrategy naming = _findNamingStrategy();
-        if (naming != null) {
-            _renameUsing(props, naming);
         }
 
         // and, if required, apply wrapper name: note, MUST be done after
@@ -899,7 +900,9 @@ public class POJOPropertiesCollector
             // Otherwise, check ignorals
             if (prop.anyIgnorals()) {
                 // first: if one or more ignorals, and no explicit markers, remove the whole thing
-                if (!prop.isExplicitlyIncluded()) {
+                // 16-May-2022, tatu: NOTE! As per [databind#3357] need to consider
+                //    only explicit inclusion by accessors OTHER than ones with ignoral marker
+                if (!prop.anyExplicitsWithoutIgnoral()) {
                     it.remove();
                     _collectIgnorals(prop.getName());
                     continue;
@@ -1043,15 +1046,15 @@ public class POJOPropertiesCollector
                     }
                 } else {
                     if (prop.hasSetter()) {
-                        rename = naming.nameForSetterMethod(_config, prop.getSetter(), fullName.getSimpleName());
+                        rename = naming.nameForSetterMethod(_config, prop.getSetterUnchecked(), fullName.getSimpleName());
                     } else if (prop.hasConstructorParameter()) {
                         rename = naming.nameForConstructorParameter(_config, prop.getConstructorParameter(), fullName.getSimpleName());
                     } else if (prop.hasField()) {
-                        rename = naming.nameForField(_config, prop.getField(), fullName.getSimpleName());
+                        rename = naming.nameForField(_config, prop.getFieldUnchecked(), fullName.getSimpleName());
                     } else if (prop.hasGetter()) {
                         // Plus, when getter-as-setter is used, need to convert that too..
                         // (should we verify that's enabled? For now, assume it's ok always)
-                        rename = naming.nameForGetterMethod(_config, prop.getGetter(), fullName.getSimpleName());
+                        rename = naming.nameForGetterMethod(_config, prop.getGetterUnchecked(), fullName.getSimpleName());
                     }
                 }
             }
